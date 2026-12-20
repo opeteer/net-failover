@@ -1,0 +1,22 @@
+[Unit]
+Description=Automated Ethernet & Wi-Fi Network Failover and Device Monitor
+After=local-fs.target network.target NetworkManager.service systemd-networkd.service
+Wants=NetworkManager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/opeteer/net-failover
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/opeteer/net-failover/main.py --config /home/opeteer/net-failover/config.json run
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH
+
+[Install]
+WantedBy=multi-user.target

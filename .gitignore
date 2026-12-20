@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Local configuration (may contain Wi-Fi credentials)
+config.json
+
+# Logs & OS files
+*.log
+.DS_Store

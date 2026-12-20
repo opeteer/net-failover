@@ -1,0 +1,42 @@
+{
+  "preferred_ethernet_interface": "",
+  "preferred_wifi_interface": "",
+  "check_interval_seconds": 3,
+  "recovery_check_interval_seconds": 2,
+  "probe_timeout_seconds": 2,
+  "failover_consecutive_failures": 2,
+  "failback_consecutive_successes": 3,
+  "ping_targets": [
+    "8.8.8.8",
+    "1.1.1.1",
+    "9.9.9.9",
+    "208.67.222.222"
+  ],
+  "use_http_probe": true,
+  "http_probe_url": "http://connectivitycheck.gstatic.com/generate_204",
+  "auto_connect_known_wifi": true,
+  "wifi_scan_interval_seconds": 30,
+  "wifi_reconnect_interval_seconds": 10,
+  "wifi_reconnect_failures": 2,
+  "wifi_reconnect_retries": 1,
+  "wifi_connect_wait_seconds": 5,
+  "wifi_failed_cooldown_seconds": 60,
+  "saved_wifi_networks": [
+    {
+      "ssid": "Your-Primary-WiFi",
+      "password": ""
+    },
+    {
+      "ssid": "Your-Backup-WiFi",
+      "password": "your-wifi-password"
+    }
+  ],
+  "metrics": {
+    "ethernet_primary": 100,
+    "ethernet_standby": 2000,
+    "wifi_primary": 50,
+    "wifi_standby": 600
+  },
+  "log_level": "INFO",
+  "log_file": "/var/log/net-failover.log"
+}
